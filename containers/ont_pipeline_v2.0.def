@@ -1,0 +1,51 @@
+Bootstrap: docker
+From: ubuntu:22.04
+
+%post
+
+    apt-get update
+
+    apt-get install -y \
+        wget \
+        curl \
+        git \
+        unzip \
+        bzip2 \
+        ca-certificates \
+        build-essential \
+        python3 \
+        python3-pip \
+        zlib1g-dev \
+        libbz2-dev \
+        liblzma-dev
+
+    cd /opt
+
+    wget https://micro.mamba.pm/api/micromamba/linux-64/latest \
+        -O micromamba.tar.bz2
+
+    tar -xvjf micromamba.tar.bz2
+
+    ln -s /opt/bin/micromamba /usr/local/bin/micromamba
+
+    export MAMBA_ROOT_PREFIX=/opt/micromamba
+
+    micromamba create -y -n ont \
+        -c conda-forge \
+        -c bioconda \
+        samtools=1.18 \
+        minimap2=2.28 \
+        flye=2.9.5 \
+        nanoplot=1.46.2
+
+    micromamba clean --all --yes
+
+%environment
+
+    export LC_ALL=C
+    export MAMBA_ROOT_PREFIX=/opt/micromamba
+    export PATH=/opt/micromamba/envs/ont/bin:$PATH
+
+%runscript
+
+    exec "$@"
