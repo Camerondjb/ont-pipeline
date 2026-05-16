@@ -1,5 +1,10 @@
 data/
+
 results/
+
+containers/
+*.sif
+
 logs/
 *.bam
 *.fastq
@@ -12,5 +17,6 @@ logs/
 *.fai
 *.bai
 *.crai
+
 work/
 .nextflow/
