@@ -2,10 +2,10 @@ data/
 
 results/
 
-containers/
-*.sif
+containers/*.sif
 
 logs/
+
 *.bam
 *.fastq
 *.fastq.gz
@@ -20,3 +20,5 @@ logs/
 
 work/
 .nextflow/
+
+models/

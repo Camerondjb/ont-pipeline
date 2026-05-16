@@ -1,0 +1,78 @@
+===== NODE =====
+cr2gn3.cluster
+===== NVIDIA SMI BEFORE =====
+Sat May 16 19:19:57 2026       
++-----------------------------------------------------------------------------+
+| NVIDIA-SMI 525.85.12    Driver Version: 525.85.12    CUDA Version: 12.0     |
+|-------------------------------+----------------------+----------------------+
+| GPU  Name        Persistence-M| Bus-Id        Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp  Perf  Pwr:Usage/Cap|         Memory-Usage | GPU-Util  Compute M. |
+|                               |                      |               MIG M. |
+|===============================+======================+======================|
+|   0  Tesla T4            Off  | 00000000:AF:00.0 Off |                    0 |
+| N/A   31C    P8     9W /  70W |      2MiB / 15360MiB |      0%      Default |
+|                               |                      |                  N/A |
++-------------------------------+----------------------+----------------------+
+                                                                               
++-----------------------------------------------------------------------------+
+| Processes:                                                                  |
+|  GPU   GI   CI        PID   Type   Process name                  GPU Memory |
+|        ID   ID                                                   Usage      |
+|=============================================================================|
+|  No running processes found                                                 |
++-----------------------------------------------------------------------------+
+===== DORADO VERSION =====
+1.1.1+e72f1492
+===== CHECKING INPUTS =====
+Container:
+-rwxr-xr-x. 1 cameron.brown.944 domain users 8.2G May 16 18:17 /mnt/beegfs/home/cameron.brown.944/projects/ONT-Pipeline/containers/ont_pipeline_v3.0.sif
+Model directory:
+drwxr-xr-x. 2 cameron.brown.944 domain users 36 May 16 18:52 /mnt/beegfs/home/cameron.brown.944/projects/ONT-Pipeline/models/dna_r10.4.1_e8.2_400bps_hac@v5.2.0
+POD5 directory:
+drwxr-xr-x. 2 cameron.brown.944 domain users 60 Feb  7  2024 /mnt/beegfs/home/cameron.brown.944/projects/ONT-Pipeline/data/extracted/MMC234__202311
+===== COUNTING POD5 FILES =====
+Total POD5 files: 60
+Pass POD5 files: 54
+Fail POD5 files: 6
+===== SELECTING ONE PASS POD5 FILE =====
+Selected POD5:
+/mnt/beegfs/home/cameron.brown.944/projects/ONT-Pipeline/data/extracted/MMC234__202311/FAX83388_pass_barcode10_4dda8306_453d9870_0.pod5
+-rw-r--r--. 1 cameron.brown.944 domain users 116M Nov  8  2023 /mnt/beegfs/home/cameron.brown.944/projects/ONT-Pipeline/data/extracted/MMC234__202311/FAX83388_pass_barcode10_4dda8306_453d9870_0.pod5
+===== BASECALLING ONE PASS POD5 =====
+[2026-05-16 19:20:05.958] [info] Running: "basecaller" "/mnt/beegfs/home/cameron.brown.944/projects/ONT-Pipeline/models/dna_r10.4.1_e8.2_400bps_hac@v5.2.0" "/mnt/beegfs/home/cameron.brown.944/projects/ONT-Pipeline/data/extracted/MMC234__202311/FAX83388_pass_barcode10_4dda8306_453d9870_0.pod5"
+[2026-05-16 19:20:06.017] [info] > Creating basecall pipeline
+[2026-05-16 19:20:12.241] [info] Using CUDA devices:
+[2026-05-16 19:20:12.242] [info] cuda:0 - Tesla T4
+[2026-05-16 19:20:25.784] [info] Calculating optimized batch size for GPU "Tesla T4" and model dna_r10.4.1_e8.2_400bps_hac@v5.2.0. Full benchmarking will run for this device, which may take some time.
+[2026-05-16 19:21:25.819] [info] cuda:0 using chunk size 9996, batch size 768
+[2026-05-16 19:21:26.721] [info] cuda:0 using chunk size 4998, batch size 768
+[2026-05-16 19:21:53.628] [info] > Finished in (ms): 26228
+[2026-05-16 19:21:53.629] [info] > Simplex reads basecalled: 4000
+[2026-05-16 19:21:53.630] [info] > Basecalled @ Samples/s: 5.448641e+06
+[2026-05-16 19:21:53.631] [info] > Finished
+===== CHECKING OUTPUT BAM =====
+-rw-r--r--. 1 cameron.brown.944 domain users 11M May 16  2026 /mnt/beegfs/home/cameron.brown.944/projects/ONT-Pipeline/data/processed/base_calling/MMC234__202311.one_pass_pod5.basecalled.bam
+===== COUNTING BASECALLED READS =====
+Basecalled reads in BAM: 4008
+===== NVIDIA SMI AFTER =====
+Sat May 16 19:21:55 2026       
++-----------------------------------------------------------------------------+
+| NVIDIA-SMI 525.85.12    Driver Version: 525.85.12    CUDA Version: 12.0     |
+|-------------------------------+----------------------+----------------------+
+| GPU  Name        Persistence-M| Bus-Id        Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp  Perf  Pwr:Usage/Cap|         Memory-Usage | GPU-Util  Compute M. |
+|                               |                      |               MIG M. |
+|===============================+======================+======================|
+|   0  Tesla T4            Off  | 00000000:AF:00.0 Off |                    0 |
+| N/A   60C    P0    37W /  70W |      2MiB / 15360MiB |      0%      Default |
+|                               |                      |                  N/A |
++-------------------------------+----------------------+----------------------+
+                                                                               
++-----------------------------------------------------------------------------+
+| Processes:                                                                  |
+|  GPU   GI   CI        PID   Type   Process name                  GPU Memory |
+|        ID   ID                                                   Usage      |
+|=============================================================================|
+|  No running processes found                                                 |
++-----------------------------------------------------------------------------+
+===== COMPLETE =====
